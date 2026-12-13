@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى ملاكي | A Little World for Malak</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
+
+:root {
+  --bg: #090711;
+  --purple: #b99aff;
+  --pink: #f3b9e8;
+  --white: #fff8ff;
+  --muted: #c7b8d5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#webgl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+}
+
+.background-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 0%, #70449a55, transparent 55%),
+    radial-gradient(ellipse at 10% 70%, #9c5baf22, transparent 50%),
+    linear-gradient(180deg, #09071155, #090711ee);
+}
+
+#petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  color: #e9c3ff;
+  opacity: .7;
+  animation: fall linear forwards;
+  text-shadow: 0 0 15px #e8baff;
+}
+
+@keyframes fall {
+  to {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(650deg);
+    opacity: 0;
+  }
+}
+
+nav {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.logo, .music-btn {
+  pointer-events: auto;
+  border: 1px solid #ffffff25;
+  background: #160f24bb;
+  backdrop-filter: blur(15px);
+  color: white;
+  border-radius: 30px;
+  padding: 10px 17px;
+  font-size: 12px;
+}
+
+.music-btn {
+  border-color: #d4a8ff66;
+  color: #f2d8ff;
+}
+
+section {
+  position: relative;
+  padding: 100px 22px;
+  width: 100%;
+}
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-top: 130px;
+}
+
+.eyebrow {
+  color: #d7b5ff;
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(48px, 10vw, 100px);
+  line-height: 1.3;
+  font-weight: 700;
+  text-shadow: 0 0 35px #bd8aff77;
+}
+
+.hero h1 span { color: #e5c4ff; }
+
+.hero p {
+  color: #d4c5df;
+  max-width: 550px;
+  line-height: 2.2;
+  font-size: 15px;
+  margin: 15px auto 30px;
+}
+
+.primary-btn {
+  padding: 14px 30px;
+  color: #25142f;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(120deg, #f4c8ed, #c6a4ff);
+  font-weight: 800;
+  box-shadow: 0 0 35px #c49aff55;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 0 45px #d5aaff99;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 30px;
+  color: #bdaaca;
+  font-size: 11px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(8px); }
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  font-family: 'Amiri', serif;
+  font-size: clamp(34px, 7vw, 55px);
+  color: #e8caff;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--muted);
+  line-height: 2;
+  margin-bottom: 45px;
+  font-size: 14px;
+}
+
+.glass {
+  background: linear-gradient(145deg, #ffffff12, #ffffff05);
+  border: 1px solid #ffffff20;
+  backdrop-filter: blur(18px);
+  border-radius: 25px;
+  box-shadow: 0 20px 70px #00000033;
+}
+
+.letter {
+  padding: 35px;
+  line-height: 2.5;
+  font-size: 16px;
+  color: #eee0f5;
+  text-align: right;
+}
+
+.letter .sign {
+  display: block;
+  margin-top: 25px;
+  color: #e7bfff;
+  font-size: 22px;
+  font-family: 'Amiri', serif;
+}
+
+.messages-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.message-card {
+  padding: 25px;
+  min-height: 160px;
+  transition: .35s;
+}
+
+.message-card:hover {
+  transform: translateY(-7px);
+  border-color: #d8aaff88;
+}
+
+.message-card .symbol {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.message-card h3 {
+  color: #e9caff;
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.message-card p {
+  color: #d4c6df;
+  line-height: 2;
+  font-size: 13px;
+}
+
+.heart-area {
+  text-align: center;
+  padding: 35px;
+}
+
+.big-heart {
+  width: 95px;
+  height: 95px;
+  border: 1px solid #f4b5ed77;
+  background: #d88de922;
+  border-radius: 50%;
+  font-size: 43px;
+  color: #ffb9ec;
+  box-shadow: 0 0 40px #d58ce955;
+  transition: .3s;
+}
+
+.big-heart:hover { transform: scale(1.13); }
+
+.heart-area p {
+  margin-top: 20px;
+  color: #d8c6e5;
+}
+
+#heartCount {
+  color: #f1baff;
+  font-weight: bold;
+}
+
+.game-box {
+  padding: 30px;
+  text-align: center;
+}
+
+.game-box p {
+  color: #d7c8e1;
+  line-height: 2;
+  margin: 12px 0 22px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 75px);
+  gap: 10px;
+  justify-content: center;
+  margin: 25px auto;
+}
+
+.game-cell {
+  height: 75px;
+  border-radius: 15px;
+  border: 1px solid #dcb8ff55;
+  background: #a77ac522;
+  color: white;
+  font-size: 23px;
+  transition: .2s;
+}
+
+.game-cell:hover {
+  background: #c38de944;
+  transform: scale(1.05);
+}
+
+.game-cell.revealed {
+  background: #d6b1ef33;
+  border-color: #e7c5ff;
+}
+
+#gameStatus {
+  min-height: 30px;
+  color: #f0c5ff;
+}
+
+.final-section { display: none; }
+
+.final-section.show {
+  display: block;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.final-letter {
+  padding: 35px;
+  line-height: 2.6;
+  color: #f3e5f8;
+  font-size: 15px;
+}
+
+.final-letter h2 {
+  font-family: 'Amiri', serif;
+  text-align: center;
+  color: #edc9ff;
+  font-size: 37px;
+  margin-bottom: 25px;
+}
+
+.final-letter p { margin-bottom: 18px; }
+
+footer {
+  padding: 55px 20px;
+  text-align: center;
+  color: #b9a8c7;
+  font-size: 12px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: 1s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heart-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 30;
+  animation: heartFly 1.5s ease-out forwards;
+}
+
+@keyframes heartFly {
+  to {
+    transform: translate(var(--x), -180px) rotate(30deg) scale(.2);
+    opacity: 0;
+  }
+}
+
+@media(max-width: 600px) {
+  section { padding: 80px 17px; }
+  .messages-grid { grid-template-columns: 1fr; }
+  .letter, .final-letter { padding: 23px; font-size: 14px; }
+  .game-grid { grid-template-columns: repeat(3, 65px); }
+  .game-cell { height: 65px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="webgl"></canvas>
+<div class="background-glow"></div>
+<div id="petals"></div>
+
+<nav>
+  <div class="logo">✦ A LITTLE WORLD FOR MALAK</div>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    ♫ تشغيل موسيقانا
+  </button>
+</nav>
+
+<audio id="music" loop preload="none">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<section class="hero">
+  <div class="eyebrow">A WORLD MADE WITH LOVE</div>
+
+  <h1>إلى <span>ملاكي</span><br>بطتي الجميلة</h1>
+
+  <p>
+    عملتلك عالم صغير بعيد عن دوشة الدنيا،
+    عالم كله هدوء وورد وحب...
+    عشان تفتكري دايمًا إنك غالية ومهمة،
+    وإنك تستاهلي كل حاجة حلوة.
+  </p>
+
+  <button class="primary-btn" onclick="startExperience()">
+    ادخلي عالمنا ♡
+  </button>
+
+  <div class="scroll-hint">انزلي براحتك واكتشفي المفاجآت ↓</div>
+</section>
+
+<section id="letterSection">
+  <div class="container reveal">
+    <h2 class="section-title">قبل أي حاجة...</h2>
+    <p class="section-subtitle">في كلام نفسي يوصل لقلبك بهدوء</p>
+
+    <div class="glass letter">
+      يا ملاكي...
+
+      عارف إن في أوقات الدنيا بتبقى تقيلة،
+      وإن ساعات الواحد بيكون شايل جواه حاجات كتير
+      ومش عارف حتى يبدأ يحكيها منين.
+
+      أنا مش هقولك إن كل حاجة هتتحل في لحظة،
+      ولا هطلب منك تكوني قوية طول الوقت.
+      من حقك تتعبي، ومن حقك تزعلي،
+      ومن حقك تاخدي وقتك.
+
+      بس عايزك تعرفي إنك مش قليلة،
+      ومش عبء على حد،
+      ومشاعرك مهمة، وكلامك مهم،
+      ووجودك في الدنيا له قيمة كبيرة جدًا.
+
+      أنا بتمنى أشوفك مرتاحة،
+      وأتمنى الأيام الجاية تكون أحنّ عليكي،
+      وتلاقي فيها أسباب كتير تضحكي من قلبك.
+
+      مش لازم تشرحي كل حاجة،
+      ومش لازم تخبي تعبك عشان متقلقيش حد.
+      خدي نفس، واهدي، وافتكري إنك تستاهلي
+      الحنية والراحة والأمان.
+
+      <span class="sign">بحبك يا ملاكي ♡</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container reveal">
+    <h2 class="section-title">حاجات عايزك تفتكريها</h2>
+    <p class="section-subtitle">رسائل صغيرة ليكي، بس معناها كبير عندي</p>
+
+    <div class="messages-grid">
+      <div class="glass message-card">
+        <div class="symbol">🌷</div>
+        <h3>إنتِ مهمة</h3>
+        <p>وجودك مش حاجة عادية، وإنتِ تستاهلي حد يسمعك ويهتم بتفاصيلك.</p>
+      </div>
+
+      <div class="glass message-card">
+        <div class="symbol">🕊️</div>
+        <h3>خدي وقتك</h3>
+        <p>مش مطلوب منك تكوني كويسة كل يوم. خدي راحتك ومتحمليش نفسك فوق طاقتها.</p>
+      </div>
+
+      <div class="glass message-card">
+        <div class="symbol">✨</div>
+        <h3>إنتِ تستاهلي الحلو</h3>
+        <p>تستاهلي أيام هادية، وضحكة من قلبك، وحاجات تطمن قلبك.</p>
+      </div>
+
+      <div class="glass message-card">
+        <div class="symbol">💗</div>
+        <h3>أنا مقدّرك</h3>
+        <p>مشاعرك وتعبك وكلامك كلهم مهمين، ومش عايزك تحسي إنك لوحدك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container reveal">
+    <h2 class="section-title">اضغطي على قلبي</h2>
+    <p class="section-subtitle">كل ضغطة هتطلعلك شوية حب زيادة</p>
+
+    <div class="glass heart-area">
+      <button class="big-heart" onclick="releaseHearts()">♥</button>
+      <p>قلوب اتبعتت ليكي: <span id="heartCount">0</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container reveal">
+    <h2 class="section-title">لعبة صغيرة ليكي</h2>
+    <p class="section-subtitle">مهمة بسيطة... دوري على القلب المستخبي</p>
+
+    <div class="glass game-box">
+      <h3>Where is the hidden heart? 💜</h3>
+      <p>
+        قدامك 9 مربعات، وفي مربع واحد مخبي قلب.
+        اختاري المربع اللي إحساسك بيقولك عليه!
+      </p>
+
+      <div class="game-grid" id="gameGrid"></div>
+      <div id="gameStatus">مستعدة؟ دوري على القلب 💗</div>
+
+      <button class="primary-btn" onclick="resetGame()">
+        ابدئي من جديد
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="final-section" id="finalSection">
+  <div class="container">
+    <div class="glass final-letter">
+      <h2>آخر رسالة ليكي يا ملاكي ♡</h2>
+
+      <p>يا ملاكي، يا بطتي، يا أجمل تفصيلة في أيامي...</p>
+
+      <p>
+        لو وصلتي لحد هنا، فأنا عايزك تقري الكلام ده براحتك،
+        ومش عايزك تعدّي عليه بسرعة، لأن كل كلمة فيه طالعة
+        من مكان صادق جوايا.
+      </p>
+
+      <p>
+        أنا عارف إن الحياة مش دايمًا سهلة،
+        وإن في أيام ممكن تحسي فيها إن كل حاجة متلخبطة،
+        وإنك محتاجة تهربي من كل الأصوات اللي حواليكي
+        وتلاقي مكان هادي ترتاحي فيه.
+        ونفسي أكون شخص وجوده في حياتك يضيفلك راحة،
+        مش ضغط، واطمئنان، مش قلق.
+      </p>
+
+      <p>
+        عايزك تعرفي إنك مش مطالبة تمثلي إنك كويسة طول الوقت،
+        ومش لازم تضحكي وإنتِ من جواكي تعبانة،
+        ومش لازم تشيلي كل حاجة لوحدك.
+        إنتِ إنسانة ليكي مشاعر واحتياجات،
+        ومن حقك تتفهمي وتتسمعي وتتحبي بكل ظروفك.
+      </p>
+
+      <p>
+        أنا بحب تفاصيلك الصغيرة قبل الكبيرة؛
+        كلامك، ضحكتك، طريقتك في الحكي،
+        وحتى الحاجات البسيطة اللي يمكن إنتِ متاخديش بالك منها.
+        بحب إنك ملاك، وبحب إن ليكي مكانة مختلفة عندي،
+        ومش عايزك في أي وقت تشكي إن وجودك فارق.
+      </p>
+
+      <p>
+        ولو في يوم قصّرت في إني أوصلك ده،
+        فأتمنى أكون أحسن في أفعالي قبل كلامي.
+        مش عايز الحب يبقى مجرد رسائل حلوة،
+        عايزه يظهر في الاهتمام، وفي الاحترام،
+        وفي إني أسمعك وأفهمك وأقدّر اللي بتمري بيه.
+      </p>
+
+      <p>
+        أتمنى الأيام اللي جاية تكون أحنّ عليكي،
+        وأتمنى تشوفي نفسك بعين أحن من أي عين،
+        وتعرفي قد إيه إنتِ تستاهلي الخير والفرحة والراحة.
+        وأتمنى نفضل نصنع ذكريات حلوة،
+        ونضحك على تفاصيل صغيرة،
+        ونفتكر بعد سنين قد إيه كانت أيامنا مليانة حكايات.
+      </p>
+
+      <p>
+        لو الدنيا ضاقت عليكي، افتكري إن مشاعرك مهمة،
+        وإنك تستاهلي الدعم والحنية،
+        وإن مفيش حاجة غلط في إنك تطلبي المساعدة
+        أو تاخدي وقت لنفسك.
+      </p>
+
+      <p>
+        شكرًا إنك إنتِ،
+        شكرًا على كل لحظة حلوة،
+        وعلى كل ضحكة، وكل ذكرى،
+        وكل تفصيلة خلت وجودك مميز في حياتي.
+      </p>
+
+      <p>
+        أنا مش بوعدك إن كل يوم هيكون مثالي،
+        لكن بوعدك إني أحاول أكون شخص أفضل،
+        وأتعلم من أخطائي،
+        وأخلي اهتمامي بيكي واضح في تصرفاتي.
+      </p>
+
+      <p>
+        بحبك يا ملاكي...
+        ويا رب أشوفك دايمًا بخير،
+        وقلبك مطمّن،
+        وضحكتك منورة الدنيا حواليكي.
+      </p>
+
+      <p style="text-align:center;color:#e9c1ff;font-size:23px;margin-top:30px">
+        إنتِ حكاية جميلة في حياتي ♡
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  صُنع بكل الحب لملاك ♡
+  <br>
+  A little universe, just for you.
+</footer>
+
+<script>
+// MUSIC
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+let musicStarted = false;
+
+async function startMusic() {
+  try {
+    await music.play();
+    musicStarted = true;
+    musicBtn.textContent = "♫ إيقاف الموسيقى";
+  } catch (error) {
+    musicBtn.textContent = "♫ اضغطي لتشغيل الأغنية";
+  }
+}
+
+async function toggleMusic() {
+  if (music.paused) {
+    await startMusic();
+  } else {
+    music.pause();
+    musicBtn.textContent = "♫ تشغيل الموسيقى";
+  }
+}
+
+function startExperience() {
+  if (!musicStarted && music.paused) {
+    startMusic();
+  }
+
+  document.getElementById("letterSection").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// HEARTS
+
+let heartCount = 0;
+
+function releaseHearts() {
+  heartCount++;
+  document.getElementById("heartCount").textContent = heartCount;
+
+  const symbols = ["💗", "💜", "💕", "♡", "✨", "🌸"];
+
+  for (let i = 0; i < 12; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart-particle";
+    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = (35 + Math.random() * 30) + "vw";
+    heart.style.top = (55 + Math.random() * 20) + "vh";
+    heart.style.setProperty("--x", (Math.random() * 240 - 120) + "px");
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1600);
+  }
+}
+
+// GAME
+
+let hiddenHeart = 0;
+let gameWon = false;
+
+function resetGame() {
+  hiddenHeart = Math.floor(Math.random() * 9);
+  gameWon = false;
+
+  document.getElementById("gameStatus").textContent =
+    "مستعدة؟ دوري على القلب 💗";
+
+  const grid = document.getElementById("gameGrid");
+  grid.innerHTML = "";
+
+  for (let i = 0; i < 9; i++) {
+    const cell = document.createElement("button");
+    cell.className = "game-cell";
+    cell.textContent = "?";
+    cell.setAttribute("aria-label", "مربع " + (i + 1));
+
+    cell.addEventListener("click", () => chooseCell(i, cell));
+    grid.appendChild(cell);
+  }
+}
+
+function chooseCell(index, cell) {
+  if (gameWon || cell.classList.contains("revealed")) return;
+
+  cell.classList.add("revealed");
+
+  if (index === hiddenHeart) {
+    cell.textContent = "💗";
+    gameWon = true;
+
+    document.getElementById("gameStatus").textContent =
+      "لقيتي القلب! دي كانت مستخبية مخصوص ليكي 💜";
+
+    setTimeout(() => {
+      const final = document.getElementById("finalSection");
+      final.classList.add("show");
+
+      final.scrollIntoView({ behavior: "smooth" });
+    }, 1100);
+
+  } else {
+    cell.textContent = "✦";
+    document.getElementById("gameStatus").textContent =
+      "لسه القلب مستخبي... جربي مربع تاني ✨";
+  }
+}
+
+resetGame();
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+// FALLING PETALS
+
+function createPetal() {
+  const petal = document.createElement("div");
+  petal.className = "petal";
+  petal.textContent = Math.random() > 0.5 ? "✿" : "✧";
+
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.fontSize = (10 + Math.random() * 15) + "px";
+  petal.style.animationDuration = (7 + Math.random() * 8) + "s";
+  petal.style.setProperty("--drift", (Math.random() * 150 - 75) + "px");
+
+  document.getElementById("petals").appendChild(petal);
+
+  setTimeout(() => petal.remove(), 16000);
+}
+
+setInterval(createPetal, 450);
+
+// WEBGL WISTERIA CANOPY
+
+const canvas = document.getElementById("webgl");
+const gl = canvas.getContext("webgl", {
+  alpha: true,
+  antialias: true
+});
+
+if (gl) {
+  const vertexShaderSource = `
+    attribute vec3 position;
+    attribute float size;
+    attribute vec3 color;
+
+    uniform float time;
+    uniform vec2 resolution;
+    uniform vec2 pointer;
+
+    varying vec3 vColor;
+
+    void main() {
+      vec3 p = position;
+
+      float wave = sin(time * 0.7 + p.x * 4.0 + p.y * 3.0);
+      p.x += wave * 0.018;
+      p.y += cos(time * 0.5 + p.x * 3.0) * 0.012;
+
+      vec2 mouse = pointer * 2.0 - 1.0;
+      vec2 delta = p.xy - mouse;
+      float influence = exp(-length(delta) * 3.0);
+
+      p.xy += normalize(delta + vec2(0.001)) * influence * 0.12;
+
+      gl_Position = vec4(p.x, p.y, p.z, 1.0);
+      gl_PointSize = size * (1.0 + influence * 1.5);
+
+      vColor = color;
+    }
+  `;
+
+  const fragmentShaderSource = `
+    precision mediump float;
+    varying vec3 vColor;
+
+    void main() {
+      vec2 uv = gl_PointCoord - 0.5;
+      float d = length(uv);
+
+      if (d > 0.5) discard;
+
+      float glow = smoothstep(0.5, 0.0, d);
+      float core = smoothstep(0.2, 0.0, d);
+
+      gl_FragColor = vec4(
+        vColor * (0.65 + core * 1.5),
+        glow * 0.85
+      );
+    }
+  `;
+
+  function compileShader(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      console.error(gl.getShaderInfoLog(shader));
+      return null;
+    }
+
+    return shader;
+  }
+
+  const vs = compileShader(gl.VERTEX_SHADER, vertexShaderSource);
+  const fs = compileShader(gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+  if (vs && fs) {
+    const program = gl.createProgram();
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+
+    gl.useProgram(program);
+
+    const count = 8500;
+    const positions = new Float32Array(count * 3);
+    const sizes = new Float32Array(count);
+    const colors = new Float32Array(count * 3);
+
+    for (let i = 0; i < count; i++) {
+      const strand = Math.floor(Math.random() * 45);
+      const t = Math.random();
+
+      const x = (strand / 44) * 2.1 - 1.05;
+      const y = 0.95 - t * (0.45 + Math.random() * 0.9);
+
+      const sway = Math.sin(t * 9 + strand) * 0.035;
+      const depth = Math.random() * 0.7;
+
+      positions[i * 3] = x + sway + (Math.random() - .5) * .055;
+      positions[i * 3 + 1] = y;
+      positions[i * 3 + 2] = depth;
+
+      sizes[i] = 1.5 + Math.random() * 5;
+
+      const purple = Math.random();
+
+      colors[i * 3] = 0.65 + purple * .3;
+      colors[i * 3 + 1] = 0.35 + purple * .25;
+      colors[i * 3 + 2] = 0.85 + purple * .15;
+    }
+
+    function makeBuffer(data, name, size) {
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+
+      const location = gl.getAttribLocation(program, name);
+      gl.enableVertexAttribArray(location);
+      gl.vertexAttribPointer(location, size, gl.FLOAT, false, 0, 0);
+    }
+
+    makeBuffer(positions, "position", 3);
+    makeBuffer(sizes, "size", 1);
+    makeBuffer(colors, "color", 3);
+
+    const timeLocation = gl.getUniformLocation(program, "time");
+    const resolutionLocation = gl.getUniformLocation(program, "resolution");
+    const pointerLocation = gl.getUniformLocation(program, "pointer");
+
+    let pointerX = 0.5;
+    let pointerY = 0.5;
+
+    window.addEventListener("pointermove", (e) => {
+      pointerX = e.clientX / window.innerWidth;
+      pointerY = 1 - e.clientY / window.innerHeight;
+    });
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+
+    function render(time) {
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+      gl.uniform1f(timeLocation, time * 0.001);
+      gl.uniform2f(
+        resolutionLocation,
+        canvas.width,
+        canvas.height
+      );
+
+      gl.uniform2f(pointerLocation, pointerX, pointerY);
+
+      gl.drawArrays(gl.POINTS, 0, count);
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  }
+}
+</script>
+
+</body>
+</html>
